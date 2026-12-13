@@ -18,8 +18,10 @@
         "battleram"
       ],
       "giveaway_id": 3324,
-      "status": "reserved",
-      "reserved_at": "2026-12-13T18:47:20.329675+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-13T18:47:20.329675+00:00",
+      "discord_message_id": "1581744354379170035",
+      "sent_at": "2026-12-13T18:47:21.649922+00:00"
     }
   }
 }
