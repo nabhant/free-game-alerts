@@ -1,3 +1,14 @@
 {
-  "games": {}
+  "games": {
+    "36978": {
+      "title": "Will Glow the Wisp",
+      "names": [
+        "willglowthewisp",
+        "willglowthewispexe"
+      ],
+      "giveaway_id": 1482,
+      "status": "reserved",
+      "reserved_at": "2026-12-13T18:47:12.604726+00:00"
+    }
+  }
 }
