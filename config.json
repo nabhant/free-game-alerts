@@ -1,0 +1,5 @@
+{
+  "minimum_rating": 80,
+  "minimum_steam_reviews": 100,
+  "minimum_igdb_ratings": 20
+}
