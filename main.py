@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +17,7 @@ HISTORY = ROOT / 'seen_games.json'
 STORES = {'steam', 'epic games', 'epic games store', 'gog', 'gog.com', 'ubisoft', 'ubisoft connect', 'uplay', 'origin', 'ea app', 'battle.net', 'battlenet', 'itch.io', 'itchio', 'drm-free'}
 EXCLUDED = re.compile(r'free weekend|free trial|play for free (?:until|this weekend)|free.to.play|\bdemo\b|\bplaytest\b|\bbeta access\b|prime gaming|amazon prime|game pass|subscription|\bdlc\b|in.game loot|\bcontest\b|\braffle\b|\bsweepstakes\b|chance to win|\bdiscount code\b', re.I)
 SUFFIX = re.compile(r'\s*(?:[-–:]\s*)?(?:\b(?:free game|game key|steam key|key)\s+)?\b(?:giveaway|free to keep|free game|free download|freebie)\s*[!\.]*\s*$', re.I)
-STORE_SUFFIX = re.compile(r'\s*\((?:steam|epic(?: games(?: store)?)?|gog(?:\.com)?|pc|drm.free|ubisoft(?: connect)?|uplay|origin|ea app|battle\.?net|itch\.io)\)\s*$', re.I)
+STORE_SUFFIX = re.compile(r'\s*\((?:steam|epic(?: games(?: store)?)?|gog(?:\.com)?|pc|drm.free|ubisoft(?: connect)?|uplay|origin|ea app|battle\.?net|itch\.?io|indie\s*gala|stove)\)\s*$', re.I)
 STEAM_ID = re.compile(r'https?://store\.steampowered\.com/app/(\d+)(?:/|$|\?)', re.I)
 SESSION = requests.Session()
 SESSION.headers['User-Agent'] = 'PersonalFreeGameAlerts/1.0'
@@ -56,6 +57,24 @@ def api(method, url, **kwargs):
     return response
 
 
+def read_json(method, url, **kwargs):
+    """Retry read-only API calls; never use this for Discord delivery."""
+    host = urlparse(url).hostname
+    for attempt in range(3):
+        try:
+            response = api(method, url, **kwargs)
+            try:
+                return response.json()
+            except ValueError:
+                raise RuntimeError(f'Non-JSON response from {host} (HTTP {response.status_code})') from None
+        except RuntimeError as exc:
+            transient = (str(exc).startswith(('Non-JSON response', 'Network request failed', 'HTTP 429 ', 'HTTP 5')))
+            if not transient or attempt == 2:
+                raise
+            print(f'Retrying lookup at {host} ({attempt + 1}/2)', flush=True)
+            time.sleep(2 ** attempt)
+
+
 def feed():
     r = api('GET', 'https://www.gamerpower.com/api/giveaways', params={'type': 'game'})
     if r.status_code == 201:
@@ -92,7 +111,8 @@ class IGDB:
         self.headers = {'Client-ID': client, 'Authorization': 'Bearer ' + token, 'Content-Type': 'text/plain'}
 
     def query(self, endpoint, body):
-        return api('POST', 'https://api.igdb.com/v4/' + endpoint, headers=self.headers, data=body.encode()).json()
+        time.sleep(0.30)  # IGDB allows four requests per second.
+        return read_json('POST', 'https://api.igdb.com/v4/' + endpoint, headers=self.headers, data=body.encode())
 
     def match(self, title):
         fields = 'id,name,url,category,alternative_names.name,genres.name,summary,rating,rating_count,cover.image_id,platforms.name,game_type.type,version_parent,parent_game,external_games.url'
@@ -119,13 +139,22 @@ def score(game):
     steam_ids = {m.group(1) for ext in game.get('external_games', []) if (m := STEAM_ID.search(ext.get('url', '')))}
     if len(steam_ids) == 1:
         app = next(iter(steam_ids))
-        data = api('GET', f'https://store.steampowered.com/appreviews/{app}', params={'json': 1, 'filter': 'all', 'language': 'all', 'review_type': 'all', 'purchase_type': 'all', 'num_per_page': 1}).json()
-        if data.get('success') != 1:
-            raise RuntimeError('Steam review request unsuccessful')
-        q = data.get('query_summary', {})
-        count = int(q.get('total_reviews', 0))
-        if count >= CONFIG['minimum_steam_reviews']:
-            return 100 * int(q['total_positive']) / count, count, 'Steam user reviews', f'https://store.steampowered.com/app/{app}/'
+        data = read_json('GET', 'https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/', params={'input_json': json.dumps({'appid': int(app), 'filter': 0, 'day_range': 0, 'languages': ['all'], 'review_type': 0, 'purchase_type': 1, 'num_per_page': 1})})
+        if not isinstance(data, dict):
+            raise RuntimeError('Unexpected Steam review response')
+        # Steam Web API service responses may wrap the result in response.
+        data = data.get('response', data)
+        if not isinstance(data, dict) or not isinstance(data.get('query_summary'), dict):
+            raise RuntimeError('Steam review summary missing')
+        q = data['query_summary']
+        if 'total_reviews' not in q or 'total_positive' not in q:
+            raise RuntimeError('Steam review totals missing')
+        count = int(q['total_reviews'])
+        positive = int(q['total_positive'])
+        if count < 0 or not 0 <= positive <= count:
+            raise RuntimeError('Invalid Steam review totals')
+        if count >= CONFIG['minimum_steam_reviews'] and count > 0:
+            return 100 * positive / count, count, 'Steam user reviews', f'https://store.steampowered.com/app/{app}/'
     count = int(game.get('rating_count') or 0)
     if count >= CONFIG['minimum_igdb_ratings'] and game.get('rating') is not None:
         return float(game['rating']), count, 'IGDB user rating', safe_url(game.get('url')) or 'https://www.igdb.com/'
@@ -232,7 +261,8 @@ def run(mode):
                 continue
             message = payload(item, game, rating)
         except (RuntimeError, ValueError, KeyError, TypeError) as exc:
-            print(f'Lookup failed for {title}: {type(exc).__name__}', flush=True)
+            detail = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
+            print(f'Lookup failed for {title}: {detail}', flush=True)
             failed = True
             continue
         print(f'Qualified: {game["name"]} ({rating[0]:.2f}%)', flush=True)
