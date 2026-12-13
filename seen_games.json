@@ -30,8 +30,10 @@
         "projectalphaexe"
       ],
       "giveaway_id": 3716,
-      "status": "reserved",
-      "reserved_at": "2026-12-13T18:47:23.742954+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-13T18:47:23.742954+00:00",
+      "discord_message_id": "1581744368086155339",
+      "sent_at": "2026-12-13T18:47:24.960709+00:00"
     }
   }
 }
