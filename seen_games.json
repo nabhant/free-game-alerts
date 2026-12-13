@@ -7,8 +7,10 @@
         "willglowthewispexe"
       ],
       "giveaway_id": 1482,
-      "status": "reserved",
-      "reserved_at": "2026-12-13T18:47:12.604726+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-13T18:47:12.604726+00:00",
+      "discord_message_id": "1581744322922160179",
+      "sent_at": "2026-12-13T18:47:14.125478+00:00"
     }
   }
 }
