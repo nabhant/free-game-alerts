@@ -22,6 +22,16 @@
       "reserved_at": "2026-12-13T18:47:20.329675+00:00",
       "discord_message_id": "1581744354379170035",
       "sent_at": "2026-12-13T18:47:21.649922+00:00"
+    },
+    "215873": {
+      "title": "Dwarven Realms",
+      "names": [
+        "dwarvenrealms",
+        "projectalphaexe"
+      ],
+      "giveaway_id": 3716,
+      "status": "reserved",
+      "reserved_at": "2026-12-13T18:47:23.742954+00:00"
     }
   }
 }
