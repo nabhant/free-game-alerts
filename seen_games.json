@@ -34,6 +34,15 @@
       "reserved_at": "2026-12-13T18:47:23.742954+00:00",
       "discord_message_id": "1581744368086155339",
       "sent_at": "2026-12-13T18:47:24.960709+00:00"
+    },
+    "136977": {
+      "title": "GigaBash",
+      "names": [
+        "gigabash"
+      ],
+      "giveaway_id": 3446,
+      "status": "reserved",
+      "reserved_at": "2026-12-13T18:47:26.434199+00:00"
     }
   }
 }
