@@ -45,6 +45,16 @@
       "reserved_at": "2026-12-13T18:47:26.434199+00:00",
       "discord_message_id": "1581744384112722002",
       "sent_at": "2026-12-13T18:47:28.796886+00:00"
+    },
+    "140427": {
+      "title": "My Time at Sandrock",
+      "names": [
+        "mytimeatsandrock",
+        "sandrockexe"
+      ],
+      "giveaway_id": 3888,
+      "status": "reserved",
+      "reserved_at": "2026-12-17T19:47:45.074429+00:00"
     }
   },
   "last_successful_week": "2026-W51"
