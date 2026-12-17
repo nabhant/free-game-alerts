@@ -53,8 +53,10 @@
         "sandrockexe"
       ],
       "giveaway_id": 3888,
-      "status": "reserved",
-      "reserved_at": "2026-12-17T19:47:45.074429+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-17T19:47:45.074429+00:00",
+      "discord_message_id": "1583209109837062176",
+      "sent_at": "2026-12-17T19:47:46.501342+00:00"
     }
   },
   "last_successful_week": "2026-W51"
