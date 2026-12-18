@@ -57,6 +57,16 @@
       "reserved_at": "2026-12-17T19:47:45.074429+00:00",
       "discord_message_id": "1583209109837062176",
       "sent_at": "2026-12-17T19:47:46.501342+00:00"
+    },
+    "104937": {
+      "title": "Circle Empires",
+      "names": [
+        "circleempires",
+        "circleempiresexe"
+      ],
+      "giveaway_id": 3894,
+      "status": "reserved",
+      "reserved_at": "2026-12-18T15:24:57.249219+00:00"
     }
   },
   "last_successful_week": "2026-W51"
