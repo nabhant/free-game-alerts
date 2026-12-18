@@ -81,6 +81,16 @@
       "reserved_at": "2026-12-18T15:25:01.551887+00:00",
       "discord_message_id": "1583505381060120677",
       "sent_at": "2026-12-18T15:25:03.153999+00:00"
+    },
+    "151353": {
+      "title": "PlateUp!",
+      "names": [
+        "plateup",
+        "速速上菜"
+      ],
+      "giveaway_id": 3895,
+      "status": "reserved",
+      "reserved_at": "2026-12-18T23:34:02.808464+00:00"
     }
   },
   "last_successful_week": "2026-W51"
