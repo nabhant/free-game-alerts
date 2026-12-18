@@ -65,8 +65,10 @@
         "circleempiresexe"
       ],
       "giveaway_id": 3894,
-      "status": "reserved",
-      "reserved_at": "2026-12-18T15:24:57.249219+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-18T15:24:57.249219+00:00",
+      "discord_message_id": "1583505364878360699",
+      "sent_at": "2026-12-18T15:24:59.860794+00:00"
     }
   },
   "last_successful_week": "2026-W51"
