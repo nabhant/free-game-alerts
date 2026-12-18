@@ -89,8 +89,10 @@
         "速速上菜"
       ],
       "giveaway_id": 3895,
-      "status": "reserved",
-      "reserved_at": "2026-12-18T23:34:02.808464+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-18T23:34:02.808464+00:00",
+      "discord_message_id": "1583628447425757467",
+      "sent_at": "2026-12-18T23:34:04.405614+00:00"
     }
   },
   "last_successful_week": "2026-W51"
