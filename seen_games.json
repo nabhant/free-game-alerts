@@ -93,6 +93,15 @@
       "reserved_at": "2026-12-18T23:34:02.808464+00:00",
       "discord_message_id": "1583628447425757467",
       "sent_at": "2026-12-18T23:34:04.405614+00:00"
+    },
+    "218282": {
+      "title": "1000xResist",
+      "names": [
+        "1000xresist"
+      ],
+      "giveaway_id": 3899,
+      "status": "reserved",
+      "reserved_at": "2026-12-19T18:45:39.865470+00:00"
     }
   },
   "last_successful_week": "2026-W51"
