@@ -100,8 +100,10 @@
         "1000xresist"
       ],
       "giveaway_id": 3899,
-      "status": "reserved",
-      "reserved_at": "2026-12-19T18:45:39.865470+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-19T18:45:39.865470+00:00",
+      "discord_message_id": "1583918261353979935",
+      "sent_at": "2026-12-19T18:45:41.641439+00:00"
     }
   },
   "last_successful_week": "2026-W51"
