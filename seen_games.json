@@ -104,6 +104,17 @@
       "reserved_at": "2026-12-19T18:45:39.865470+00:00",
       "discord_message_id": "1583918261353979935",
       "sent_at": "2026-12-19T18:45:41.641439+00:00"
+    },
+    "346872": {
+      "title": "Demonic Mahjong",
+      "names": [
+        "demonicmahjong",
+        "demonicmahjongexe",
+        "我在地府打麻将"
+      ],
+      "giveaway_id": 3902,
+      "status": "reserved",
+      "reserved_at": "2026-12-21T19:24:58.383677+00:00"
     }
   },
   "last_successful_week": "2026-W52"
