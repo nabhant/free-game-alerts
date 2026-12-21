@@ -113,8 +113,10 @@
         "我在地府打麻将"
       ],
       "giveaway_id": 3902,
-      "status": "reserved",
-      "reserved_at": "2026-12-21T19:24:58.383677+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-21T19:24:58.383677+00:00",
+      "discord_message_id": "1584652930085167276",
+      "sent_at": "2026-12-21T19:25:00.415012+00:00"
     }
   },
   "last_successful_week": "2026-W52"
