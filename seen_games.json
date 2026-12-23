@@ -130,6 +130,16 @@
       "reserved_at": "2026-12-22T21:05:16.202442+00:00",
       "discord_message_id": "1585040560459358219",
       "sent_at": "2026-12-22T21:05:18.446418+00:00"
+    },
+    "361069": {
+      "title": "Fortune Seller",
+      "names": [
+        "fortuneseller",
+        "fortunesellerwin64shippingexe"
+      ],
+      "giveaway_id": 3907,
+      "status": "reserved",
+      "reserved_at": "2026-12-23T20:46:35.894810+00:00"
     }
   },
   "last_successful_week": "2026-W52"
