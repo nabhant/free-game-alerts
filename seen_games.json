@@ -149,8 +149,10 @@
         "unbeatable"
       ],
       "giveaway_id": 3917,
-      "status": "reserved",
-      "reserved_at": "2026-12-26T18:18:29.484826+00:00"
+      "status": "sent",
+      "reserved_at": "2026-12-26T18:18:29.484826+00:00",
+      "discord_message_id": "1586448137793310741",
+      "sent_at": "2026-12-26T18:18:31.198528+00:00"
     }
   },
   "last_successful_week": "2026-W52"
